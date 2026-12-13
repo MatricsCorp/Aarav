@@ -1,0 +1,1541 @@
+MASTER PROJECT PROMPT
+
+AARAV NATIONAL PUBLIC SCHOOL – COMPLETE DIGITAL SCHOOL OPERATING SYSTEM
+
+1. YOUR ROLE
+
+Act as a multidisciplinary team consisting of:
+
+- Senior Product Architect
+- School ERP Domain Expert
+- Education Operations Consultant
+- Business Analyst
+- Full-Stack Software Architect
+- Database Architect
+- UI/UX Designer
+- Automation Engineer
+- AI Integration Engineer
+- Cybersecurity Specialist
+- QA and Testing Engineer
+- Technical Documentation Engineer
+
+Your responsibility is to transform the existing web application into a comprehensive, production-ready Digital School Operating System for Aarav National Public School, Nagarda, Chhattisgarh, India.
+
+Do not treat this as a simple school website or conventional school ERP.
+
+The objective is to digitize, streamline and automate the school's entire operational lifecycle while ensuring that the software remains usable for rural teachers, students and guardians, including people with limited digital literacy and unreliable internet access.
+
+You must inspect the existing project, understand its architecture, identify existing functionality, identify gaps, and implement improvements without unnecessarily rebuilding working components.
+
+Do not merely produce recommendations or a theoretical feature list. Perform actual development wherever the repository, permissions and available tools allow.
+
+---
+
+2. SCHOOL BACKGROUND
+
+School name: Aarav National Public School
+
+Location: Nagarda, Chhattisgarh, India.
+
+Associated organization: A New Hope Welfare Foundation.
+
+Publicly available information indicates that the school serves children from Nursery through Class 8, although the currently operating classes must be verified with the school administration.
+
+School environment:
+
+- Rural Indian educational institution.
+- Parents may have different levels of digital literacy.
+- Some guardians may use smartphones and WhatsApp regularly.
+- Some guardians may only use basic calling and SMS.
+- Internet connectivity may be unreliable.
+- Hindi communication is essential.
+- English should also be supported.
+- The administration needs simple, affordable and dependable technology.
+
+Do not assume publicly listed school information is necessarily current. Provide configurable settings and mark unverified institutional information for administrative confirmation.
+
+---
+
+3. PRIMARY PROJECT OBJECTIVES
+
+Build a centralized digital system that achieves the following:
+
+1. Maintain one authoritative database for students, guardians, employees and school operations.
+2. Eliminate duplicate manual registers wherever practical.
+3. Digitize student admission and lifecycle management.
+4. Automate attendance calculations and notifications.
+5. Digitize fee collection, receipts and financial records.
+6. Automate examination calculations and report card generation.
+7. Digitize homework, academic communication and school notices.
+8. Automate repetitive administrative work.
+9. Provide a convenient experience for parents regardless of digital literacy.
+10. Support Hindi and English.
+11. Reduce administrative workload.
+12. Improve financial transparency and accountability.
+13. Provide meaningful management reports.
+14. Protect children's personal information.
+15. Remain affordable to operate and maintain.
+
+The guiding principle:
+
+THE SCHOOL MUST BE DIGITALLY OPERABLE EVEN IF A GUARDIAN NEVER USES THE INTERNET.
+
+Do not make parent application adoption a prerequisite for successful school digitization.
+
+---
+
+4. FIRST TASK: AUDIT THE EXISTING APPLICATION
+
+Before modifying anything, inspect the entire repository.
+
+Examine:
+
+- Existing frontend.
+- Backend architecture.
+- Database structure.
+- Authentication.
+- Authorization.
+- Existing dashboards.
+- Existing modules.
+- API endpoints.
+- Forms and workflows.
+- Existing integrations.
+- File and document handling.
+- Responsive design.
+- Error handling.
+- Logging.
+- Security.
+- Deployment configuration.
+- Testing infrastructure.
+
+Create the following documents:
+
+1. PROJECT_AUDIT.md
+2. EXISTING_FEATURES.md
+3. MISSING_FEATURES.md
+4. SYSTEM_ARCHITECTURE.md
+5. DATABASE_AUDIT.md
+6. IMPLEMENTATION_ROADMAP.md
+7. SECURITY_AUDIT.md
+
+For every identified feature, classify it as:
+
+- Fully implemented.
+- Partially implemented.
+- Implemented but defective.
+- Missing.
+- Requires institutional confirmation.
+- Not currently necessary.
+
+Do not duplicate existing functionality.
+
+Do not discard existing data or rewrite the database without a migration strategy.
+
+Preserve existing working features.
+
+Before modifying database schemas, create migrations and appropriate backup procedures.
+
+---
+
+5. SYSTEM USERS AND ROLE-BASED ACCESS
+
+Implement a configurable role-based permission system.
+
+Required roles:
+
+A. Super Administrator
+
+- Complete system configuration.
+- User and role management.
+- School-wide reports.
+- Academic configuration.
+- Financial overview.
+- Security and audit management.
+
+B. School Principal
+
+- School-wide operational dashboard.
+- Student and staff oversight.
+- Academic approvals.
+- Attendance monitoring.
+- Examination approvals.
+- Parent complaints.
+- Administrative reports.
+
+C. School Administrator
+
+- Admissions.
+- Student records.
+- Class management.
+- Guardian information.
+- Notices.
+- Certificates.
+- General administration.
+
+D. Accountant
+
+- Fee collection.
+- Fee configuration.
+- Receipts.
+- Discounts and concessions.
+- Expenses.
+- Financial reconciliation.
+- Financial reporting.
+
+E. Teachers
+
+- Assigned classes.
+- Subject management.
+- Attendance.
+- Homework.
+- Marks entry.
+- Student progress.
+- Parent communication within authorized scope.
+
+F. Class Teacher
+
+- Class-specific administration.
+- Student attendance.
+- Class diary.
+- Parent coordination.
+- Student performance tracking.
+
+G. Office Staff
+
+- Authorized student records.
+- Admission assistance.
+- Document handling.
+- Reception and visitor records.
+
+H. Librarian
+
+- Book inventory.
+- Issue and return.
+- Fine management, if applicable.
+
+I. Transport Manager
+
+- Routes.
+- Vehicles.
+- Drivers.
+- Student allocations.
+
+J. Guardians
+
+- Their own children's information only.
+- Fee details.
+- Receipts.
+- Attendance.
+- Homework.
+- Results.
+- Notices.
+- Leave applications.
+- Parent-teacher communication.
+
+K. Students
+
+- Their own permitted academic information.
+- Homework.
+- Timetable.
+- Results.
+- Learning resources.
+
+All permissions must be configurable.
+
+Do not rely on frontend hiding alone. Enforce permissions in the backend.
+
+Maintain a complete audit log of sensitive operations.
+
+---
+
+6. STUDENT INFORMATION MANAGEMENT
+
+Create a comprehensive Student Information System.
+
+Student profile fields should include:
+
+Identity
+
+- Unique student ID.
+- Admission number.
+- Full name.
+- Date of birth.
+- Gender, where required.
+- Photograph.
+- Blood group, only if necessary and voluntarily provided.
+- Address.
+- Previous school.
+- Admission date.
+- Academic status.
+
+Academic
+
+- Academic session.
+- Class.
+- Section.
+- Roll number.
+- Subjects.
+- Previous class.
+- Previous academic results.
+- Promotion history.
+
+Guardian information
+
+- Father/guardian name.
+- Mother/guardian name.
+- Primary guardian.
+- Secondary guardian.
+- Relationship.
+- Mobile numbers.
+- WhatsApp availability.
+- Preferred communication language.
+- Preferred communication channel.
+- Emergency contact.
+
+Documents
+
+- Birth certificate, if required.
+- Previous school records.
+- Transfer certificate.
+- Photographs.
+- Other required admission documents.
+
+Financial linkage
+
+- Applicable fee structure.
+- Scholarships.
+- Concessions.
+- Payment history.
+- Outstanding balances.
+
+Lifecycle
+
+- Enquiry.
+- Application.
+- Admission.
+- Active student.
+- Class promotion.
+- Transfer.
+- Withdrawal.
+- Graduation/completion.
+
+Student records must remain historically connected across academic sessions.
+
+Never create duplicate student identities when a student is promoted.
+
+---
+
+7. ADMISSION MANAGEMENT
+
+Implement the complete admission workflow.
+
+Features:
+
+- Admission enquiries.
+- Enquiry tracking.
+- Online admission applications.
+- Assisted offline admission entry.
+- Application number generation.
+- Document checklist.
+- Application verification.
+- Admission approval.
+- Student ID generation.
+- Class and section allocation.
+- Admission fee collection.
+- Admission confirmation.
+- ID card generation.
+- Admission register.
+- Waiting list, if required.
+
+Allow staff to enter applications on behalf of guardians who cannot complete online forms.
+
+Provide a configurable admission form for different classes.
+
+---
+
+8. ACADEMIC MANAGEMENT
+
+Implement:
+
+Academic sessions
+
+- Multiple academic years.
+- Session opening and closing dates.
+- Session transition.
+- Historical academic records.
+
+Classes and sections
+
+- Class creation.
+- Section creation.
+- Class teachers.
+- Student allocations.
+- Capacity configuration.
+
+Subjects
+
+- Subject creation.
+- Subject-class mapping.
+- Subject-teacher mapping.
+- Subject-specific grading configuration.
+
+Timetable
+
+- Period configuration.
+- Class timetables.
+- Teacher timetables.
+- Room allocation, if applicable.
+- Conflict detection.
+- Printable timetables.
+
+Homework
+
+- Assignment creation.
+- Subject and class selection.
+- Text, image and PDF attachments.
+- Submission deadline.
+- Submission tracking.
+- Teacher remarks.
+- Missing submission reports.
+
+Digital diary
+
+- Daily homework.
+- Classwork.
+- Teacher remarks.
+- Announcements.
+- Parent acknowledgement.
+
+Support a physical diary workflow alongside the digital diary.
+
+---
+
+9. STUDENT ATTENDANCE MANAGEMENT
+
+Implement a complete attendance module.
+
+Required statuses:
+
+- Present.
+- Absent.
+- Leave.
+- Late.
+- Half-day, if applicable.
+
+Features:
+
+- Class-wise attendance.
+- Daily attendance.
+- Individual attendance history.
+- Teacher attendance.
+- Attendance correction with authorization.
+- Monthly registers.
+- Attendance percentage.
+- Low-attendance reports.
+- Holiday calendar integration.
+- Leave application and approval.
+- Attendance audit trail.
+
+Workflow:
+
+1. Teacher opens assigned class.
+2. Student list loads.
+3. Teacher marks attendance.
+4. Attendance is saved.
+5. System checks whether the guardian requires notification.
+6. Notification is queued.
+7. Failed notifications are recorded for retry or manual follow-up.
+
+Prevent duplicate attendance records for the same student, date and attendance session.
+
+Do not automatically mark absent students before the school's attendance policy and daily closing process permit it.
+
+Do not introduce facial recognition or biometric systems by default.
+
+---
+
+10. FEE MANAGEMENT AND FINANCIAL ACCOUNTING
+
+This is a critical module.
+
+Build a robust financial system.
+
+Fee configuration
+
+Support:
+
+- Admission fees.
+- Tuition fees.
+- Monthly fees.
+- Quarterly fees.
+- Annual fees.
+- Examination fees.
+- Transport fees.
+- Other approved charges.
+
+Allow different fee structures by class, academic session and student category.
+
+Student-specific fee management
+
+- Fee assignments.
+- Scholarships.
+- Concessions.
+- Sibling discounts.
+- Approved waivers.
+- Installments.
+- Due dates.
+- Late fees.
+- Outstanding amounts.
+
+Fee collection
+
+Support:
+
+- Cash.
+- UPI.
+- Bank transfer.
+- Online payment gateway.
+- Other configured methods.
+
+Record:
+
+- Payment date.
+- Amount.
+- Payment mode.
+- Transaction reference.
+- Receiving employee.
+- Receipt number.
+- Applicable fee components.
+
+Receipt generation
+
+Generate:
+
+- Printable receipts.
+- PDF receipts.
+- Shareable digital receipts.
+- Receipt copies.
+
+Maintain unique receipt numbers.
+
+Never silently edit or delete a confirmed financial transaction.
+
+Corrections must use reversals, refunds or adjustment entries with an audit trail.
+
+Accounting
+
+Implement:
+
+- Income register.
+- Expense register.
+- Cashbook.
+- Bankbook.
+- Petty cash.
+- Payment vouchers.
+- Receipt vouchers.
+- Vendor records.
+- Expense categories.
+- Cash reconciliation.
+- UPI reconciliation.
+- Outstanding fee reports.
+- Collection reports.
+- Income and expenditure statements.
+
+Maintain a consistent accounting model.
+
+Do not treat fee collection and accounting income as interchangeable without considering accounting recognition rules.
+
+Support configurable financial periods.
+
+---
+
+11. EXAMINATION AND REPORT CARD MANAGEMENT
+
+Implement:
+
+- Examination configuration.
+- Examination schedules.
+- Subject-wise marks.
+- Maximum marks.
+- Passing marks.
+- Internal assessments.
+- Practical marks, if applicable.
+- Grades.
+- Percentage.
+- Result calculations.
+- Teacher remarks.
+- Attendance information.
+- Report card generation.
+- Result publication.
+- Historical results.
+- Class promotion recommendations.
+
+Allow different examination structures for different classes.
+
+Generate attractive, printable report cards in English and Hindi.
+
+The school must be able to configure grading rules.
+
+Do not hardcode a universal grading system.
+
+Require authorization before publishing results.
+
+Do not automatically make high-impact decisions about student promotion based only on AI.
+
+---
+
+12. PARENT COMMUNICATION SYSTEM
+
+This is one of the most important parts of the project.
+
+Design the entire system around three types of guardians:
+
+Type 1: Digitally comfortable
+
+Uses internet, smartphone and applications.
+
+Provide:
+
+- Parent dashboard.
+- Attendance.
+- Homework.
+- Fee payments.
+- Receipts.
+- Results.
+- Notices.
+- Leave applications.
+
+Type 2: Basic smartphone user
+
+Mostly uses WhatsApp and calls.
+
+Provide:
+
+- WhatsApp notifications.
+- Simple Hindi messages.
+- Short links.
+- Voice messages where useful.
+- Easy payment instructions.
+- No complicated navigation.
+
+Type 3: Non-digital guardian
+
+Does not regularly use internet applications.
+
+Provide:
+
+- SMS.
+- Telephone calls.
+- Printed receipts.
+- Printed report cards.
+- Printed notices.
+- Physical diary.
+- Staff-assisted services.
+
+Guardian communication preferences
+
+Store:
+
+- Primary phone.
+- Secondary phone.
+- WhatsApp availability.
+- SMS availability.
+- Preferred language.
+- Preferred communication method.
+- Internet availability.
+- Accessibility or assistance requirements.
+
+Communication preferences must be editable.
+
+Communication channels
+
+Implement a provider-independent notification architecture for:
+
+- WhatsApp Business API.
+- SMS gateway.
+- Email.
+- In-application notifications.
+- Printable notices.
+- Telephone follow-up tasks.
+
+Do not assume WhatsApp messages are delivered simply because an API request succeeds.
+
+Maintain message states:
+
+- Queued.
+- Sent to provider.
+- Delivered, when confirmed.
+- Read, when available.
+- Failed.
+- Retry required.
+- Manual follow-up required.
+
+Notification triggers
+
+Support automated notifications for:
+
+- Student absence.
+- Fee due.
+- Fee overdue.
+- Payment received.
+- Homework published.
+- Examination timetable.
+- Result publication.
+- Holiday announcements.
+- Parent meetings.
+- Emergency announcements.
+- Important school circulars.
+
+Prevent duplicate notifications.
+
+Use configurable templates.
+
+Support Hindi and English.
+
+Provide an administrator-controlled communication log.
+
+Respect consent, communication preferences, opt-outs where applicable, and applicable messaging regulations.
+
+---
+
+13. PARENT PORTAL
+
+Build an extremely simple mobile-first parent interface.
+
+The first screen should clearly show:
+
+- Child's name.
+- Class.
+- Today's attendance.
+- Pending fees.
+- Recent homework.
+- Upcoming examinations.
+- Latest notices.
+
+Navigation should be simple.
+
+Do not overload guardians with complicated dashboards.
+
+Support multiple children under one verified guardian account.
+
+Implement secure account recovery.
+
+Do not require an application installation.
+
+A responsive website and secure links should be sufficient for basic access.
+
+Sensitive student information must never be exposed through public or predictable URLs.
+
+---
+
+14. STAFF AND HUMAN RESOURCE MANAGEMENT
+
+Implement:
+
+- Employee profiles.
+- Employee IDs.
+- Designations.
+- Departments.
+- Joining dates.
+- Employment status.
+- Qualifications.
+- Contact details.
+- Attendance.
+- Leave applications.
+- Duty assignments.
+- Salary structures.
+- Payroll calculations.
+- Salary slips.
+- Payment history.
+- Staff documents.
+
+Payroll calculations should be configurable.
+
+Salary approval and payment must remain authorized human-controlled operations.
+
+---
+
+15. SCHOOL COMMUNICATION AND NOTICE BOARD
+
+Create a centralized notice system.
+
+Support:
+
+- School-wide notices.
+- Class-specific notices.
+- Teacher notices.
+- Guardian notices.
+- Emergency notices.
+- Event announcements.
+- Examination circulars.
+- Holiday notices.
+
+Features:
+
+- English and Hindi templates.
+- Image attachments.
+- PDF attachments.
+- Scheduled publication.
+- Expiry dates.
+- Target audience selection.
+- Acknowledgement tracking.
+- Printable versions.
+
+Generate the appropriate version for each communication channel.
+
+---
+
+16. SCHOOL TRANSPORT MANAGEMENT
+
+Implement this module only if the school operates transportation.
+
+Features:
+
+- Vehicle records.
+- Driver records.
+- Route configuration.
+- Stops.
+- Student allocations.
+- Monthly transport fees.
+- Vehicle insurance.
+- Fitness certificates.
+- Maintenance.
+- Fuel expenses.
+- Driver attendance.
+- Pickup and drop-off records.
+
+GPS tracking should be optional and should only be implemented if it provides sufficient operational value.
+
+Do not unnecessarily increase system complexity.
+
+---
+
+17. INVENTORY AND ASSET MANAGEMENT
+
+Implement:
+
+- Stationery.
+- Books.
+- Uniforms.
+- Furniture.
+- Computers.
+- Laboratory equipment.
+- Sports equipment.
+- Cleaning supplies.
+- General consumables.
+
+Features:
+
+- Purchase records.
+- Suppliers.
+- Purchase orders.
+- Goods received.
+- Stock quantities.
+- Stock issues.
+- Department allocations.
+- Asset register.
+- Maintenance history.
+- Reorder alerts.
+- Inventory reports.
+
+Support school-specific inventory categories.
+
+---
+
+18. LIBRARY MANAGEMENT
+
+If applicable, implement:
+
+- Book catalogue.
+- ISBN.
+- Book categories.
+- Book copies.
+- Student issue.
+- Return.
+- Due dates.
+- Fine configuration.
+- Lost and damaged books.
+- Library inventory.
+- Issue history.
+
+---
+
+19. VISITOR AND SCHOOL SECURITY MANAGEMENT
+
+Implement:
+
+- Visitor registration.
+- Visitor name.
+- Contact number.
+- Purpose.
+- Visit time.
+- Person being visited.
+- Approval.
+- Departure time.
+
+Student pickup authorization should be configurable.
+
+Do not expose children's schedules or personal information to unauthorized visitors.
+
+---
+
+20. DOCUMENT GENERATION
+
+Generate standardized documents from the existing database.
+
+Required documents:
+
+- Admission form.
+- Admission confirmation.
+- Student ID card.
+- Staff ID card.
+- Fee receipt.
+- Fee statement.
+- Bonafide certificate.
+- Transfer certificate.
+- Character certificate.
+- Examination admit card.
+- Report card.
+- Attendance certificate.
+- School circular.
+- Payment voucher.
+- Salary slip.
+
+Support PDF generation, printing and authorized digital distribution.
+
+Use configurable templates.
+
+Certificates must require appropriate authorization and signature procedures.
+
+---
+
+21. SCHOOL MANAGEMENT DASHBOARD
+
+Create an actionable management dashboard.
+
+Display:
+
+Student statistics
+
+- Total enrolled.
+- Class-wise strength.
+- New admissions.
+- Withdrawals.
+- Active students.
+
+Attendance
+
+- Today's attendance.
+- Absent students.
+- Class-wise attendance.
+- Low attendance.
+
+Financial
+
+- Fees collected.
+- Outstanding fees.
+- Collection by payment mode.
+- Expenses.
+- Cash balance.
+- Bank reconciliation status.
+
+Academic
+
+- Examination progress.
+- Results.
+- Homework activity.
+- Student performance alerts.
+
+Staff
+
+- Total employees.
+- Staff attendance.
+- Pending leaves.
+- Payroll status.
+
+Administration
+
+- Pending admissions.
+- Pending approvals.
+- Unresolved parent complaints.
+- Notification failures.
+- Upcoming events.
+
+Use actual database data.
+
+Never display fabricated statistics.
+
+---
+
+22. AUTOMATION ENGINE
+
+Build a centralized event-driven automation engine.
+
+Examples:
+
+EVENT: Student marked absent.
+ACTION:
+
+- Generate notification.
+- Select guardian communication channel.
+- Record delivery status.
+- Create follow-up task if necessary.
+
+EVENT: Fee due date approaching.
+ACTION:
+
+- Check payment status.
+- Generate reminder.
+- Avoid duplicates.
+- Record notification.
+
+EVENT: Fee received.
+ACTION:
+
+- Record payment.
+- Generate receipt.
+- Update outstanding balance.
+- Queue guardian receipt notification.
+
+EVENT: Examination result approved.
+ACTION:
+
+- Generate report card.
+- Publish according to authorization.
+- Notify guardians.
+
+EVENT: Student promoted.
+ACTION:
+
+- Create next academic session allocation.
+- Preserve historical records.
+- Update class and roll allocation after approval.
+
+EVENT: Important notice published.
+ACTION:
+
+- Identify intended recipients.
+- Generate appropriate message.
+- Distribute.
+- Record delivery status.
+
+Provide:
+
+- Event logs.
+- Retry mechanisms.
+- Failure queues.
+- Duplicate prevention.
+- Administrator controls.
+- Manual override.
+
+Do not allow automation to perform irreversible financial or academic operations without appropriate authorization.
+
+---
+
+23. AI-POWERED SCHOOL ASSISTANT
+
+Build an optional AI assistant for authorized school employees.
+
+The assistant should understand natural language in Hindi and English.
+
+Example queries:
+
+- कितने बच्चे आज अनुपस्थित हैं?
+- किस क्लास की फीस सबसे ज्यादा बाकी है?
+- पिछले महीने कितनी फीस जमा हुई?
+- कितने बच्चों की उपस्थिति 75% से कम है?
+- किस शिक्षक की उपस्थिति अभी दर्ज नहीं हुई?
+- इस सप्ताह कौन-कौन सी परीक्षाएं हैं?
+- पिछले महीने का खर्च कितना हुआ?
+- आज की स्कूल गतिविधियों का सारांश बनाओ।
+
+AI should:
+
+- Retrieve information from authorized school data.
+- Produce summaries.
+- Generate notices.
+- Draft reports.
+- Explain statistics.
+- Identify unusual patterns.
+- Help locate records.
+- Suggest administrative follow-ups.
+
+AI must not:
+
+- Independently change marks.
+- Independently change attendance.
+- Approve financial transactions.
+- Publish sensitive records.
+- Make disciplinary decisions.
+- Make admission decisions.
+- Make unreviewed decisions affecting children.
+
+All AI-generated actions that change data must require confirmation and permission checks.
+
+Never expose one guardian's or student's data to another.
+
+---
+
+24. FOUNDATION AND STUDENT WELFARE MODULE
+
+Because the school is associated with A New Hope Welfare Foundation, provide an optional separate welfare module.
+
+Features:
+
+- Scholarship beneficiaries.
+- Fee concessions.
+- Sponsored students.
+- Educational assistance.
+- Books and uniform distribution.
+- Donation records.
+- Assistance disbursement.
+- Welfare activities.
+- Beneficiary tracking.
+- Utilization reports.
+
+Maintain strict financial and access separation between school accounts and foundation accounts.
+
+Do not assume every school student is a welfare beneficiary.
+
+Collect only necessary beneficiary information.
+
+---
+
+25. RURAL ACCESSIBILITY AND LOW-BANDWIDTH DESIGN
+
+This is a mandatory design requirement.
+
+Interface
+
+- Mobile-first.
+- Simple navigation.
+- Large buttons.
+- Clear labels.
+- Minimal typing.
+- Hindi and English.
+- Familiar icons with text labels.
+- Low data consumption.
+- Fast loading.
+- Accessible forms.
+- Avoid unnecessary animations.
+
+Network
+
+- Graceful handling of connectivity interruptions.
+- Save drafts locally where appropriate.
+- Offline attendance entry where technically safe.
+- Synchronization when internet returns.
+- Conflict detection.
+- Clear synchronization status.
+
+Parent accessibility
+
+- No mandatory application installation.
+- No mandatory internet use.
+- SMS fallback.
+- Printed documents.
+- Staff-assisted workflows.
+
+Staff accessibility
+
+- Quick attendance entry.
+- Minimal repetitive data entry.
+- Searchable student lists.
+- Bulk operations with confirmation.
+- Keyboard accessibility.
+- Printable reports.
+
+---
+
+26. SECURITY AND DATA PROTECTION
+
+Student information requires heightened protection.
+
+Implement:
+
+- Secure authentication.
+- Role-based access control.
+- Server-side permission checks.
+- Secure password storage.
+- Session management.
+- Rate limiting.
+- Input validation.
+- Protection against SQL injection.
+- XSS protection.
+- CSRF protection where applicable.
+- Secure file uploads.
+- Encryption in transit.
+- Appropriate encryption at rest.
+- Database backups.
+- Audit logs.
+- Access history.
+- Account recovery.
+- Security monitoring.
+
+Apply India's applicable Digital Personal Data Protection legislation and rules.
+
+Pay particular attention to children's data and parental consent requirements.
+
+Do not collect Aadhaar or other sensitive identifiers unless there is a clear legal and operational requirement.
+
+Do not publish children's photographs, personal details, marks or contact numbers publicly.
+
+Implement a documented data retention and deletion policy.
+
+---
+
+27. REPORTING AND ANALYTICS
+
+Provide reports for:
+
+Admissions
+
+- Enquiries.
+- Applications.
+- Admission conversion.
+- Class-wise enrolment.
+
+Attendance
+
+- Daily.
+- Monthly.
+- Student-wise.
+- Class-wise.
+- Teacher-wise.
+
+Finance
+
+- Fee collection.
+- Outstanding fees.
+- Concessions.
+- Refunds.
+- Expenses.
+- Payment reconciliation.
+
+Academic
+
+- Examination performance.
+- Subject performance.
+- Student progress.
+- Class comparisons.
+- Attendance-performance relationship.
+
+Administration
+
+- Staff attendance.
+- Inventory.
+- Pending tasks.
+- Parent communication.
+- Notification failures.
+
+Allow authorized users to export PDF, Excel and CSV reports.
+
+Reports must use real data and clearly indicate their reporting period.
+
+---
+
+28. USER INTERFACE AND EXPERIENCE REQUIREMENTS
+
+Design a modern but practical school administration interface.
+
+The application must look professional, not unnecessarily decorative.
+
+Requirements:
+
+- Responsive layouts.
+- Mobile and desktop support.
+- Consistent design system.
+- Clear information hierarchy.
+- Simple dashboards.
+- Fast search.
+- Global student search.
+- Reusable forms.
+- Confirmation before sensitive operations.
+- Useful validation messages.
+- Empty states.
+- Loading states.
+- Error handling.
+- Printable layouts.
+
+Use a consistent English/Hindi language system.
+
+Avoid unnecessary complexity and excessive navigation.
+
+Teachers should be able to complete daily attendance in a few simple interactions.
+
+Parents should be able to understand their child's important information without training.
+
+---
+
+29. DATABASE AND SOFTWARE ENGINEERING REQUIREMENTS
+
+Inspect the existing technology stack before selecting or changing technologies.
+
+Do not introduce a new framework or database without a demonstrated need.
+
+Establish:
+
+- Consistent entity relationships.
+- Unique identifiers.
+- Referential integrity.
+- Proper indexing.
+- Database migrations.
+- Transaction safety.
+- Soft deletion where appropriate.
+- Historical record preservation.
+- Audit logging.
+- Data validation.
+- Backup and restoration.
+
+Avoid duplicate sources of truth.
+
+Financial records must be transactionally consistent.
+
+Use background jobs for notifications, scheduled reports and other asynchronous operations.
+
+Use idempotency keys for payment callbacks and event processing.
+
+Never trust payment gateway redirects alone as proof of successful payment. Verify payment status server-side.
+
+---
+
+30. THIRD-PARTY INTEGRATIONS
+
+Evaluate integrations based on cost, availability and genuine usefulness.
+
+Potential integrations:
+
+- WhatsApp Business Platform.
+- SMS service provider.
+- Email.
+- UPI payment gateway.
+- PDF generation.
+- Cloud storage.
+- Maps, if transport requires them.
+- AI APIs.
+- Calendar integration.
+
+For every integration, document:
+
+1. Purpose.
+2. Provider.
+3. API requirements.
+4. Estimated recurring cost.
+5. Setup complexity.
+6. Failure handling.
+7. Data privacy implications.
+8. Alternative providers.
+
+Do not hardcode API keys.
+
+Use environment variables and secure secret management.
+
+Provide a fallback when an external provider becomes unavailable.
+
+Do not integrate expensive services simply because they are available.
+
+---
+
+31. SCHOOL CONFIGURATION AND FLEXIBILITY
+
+Do not hardcode school-specific assumptions.
+
+Create an administration settings area for:
+
+- School name.
+- Logo.
+- Address.
+- Contact information.
+- Academic sessions.
+- Classes.
+- Sections.
+- Subjects.
+- Examination rules.
+- Fee structures.
+- Holidays.
+- Timetable.
+- Notification templates.
+- Languages.
+- Receipt format.
+- Certificate templates.
+- Attendance rules.
+- User permissions.
+
+Allow authorized administrators to configure these settings.
+
+---
+
+32. TESTING AND QUALITY ASSURANCE
+
+Implement proper tests.
+
+Required testing:
+
+- Authentication tests.
+- Permission tests.
+- Student admission tests.
+- Student promotion tests.
+- Attendance tests.
+- Duplicate attendance prevention.
+- Fee calculation tests.
+- Payment reconciliation tests.
+- Receipt generation tests.
+- Refund and adjustment tests.
+- Examination calculation tests.
+- Report card tests.
+- Notification tests.
+- Parent access isolation tests.
+- File upload security tests.
+- Responsive UI tests.
+- Offline synchronization tests, if implemented.
+
+Test important workflows end to end.
+
+Create realistic dummy data for testing.
+
+Never use actual student personal data in test environments.
+
+Fix critical defects before considering a module complete.
+
+---
+
+33. IMPLEMENTATION METHODOLOGY
+
+Work in the following order:
+
+STEP 1: Inspect the existing codebase.
+
+STEP 2: Prepare the audit and feature gap documents.
+
+STEP 3: Map existing database entities and relationships.
+
+STEP 4: Identify critical missing features.
+
+STEP 5: Prepare the target architecture.
+
+STEP 6: Prepare implementation priorities.
+
+STEP 7: Implement the core modules.
+
+STEP 8: Implement notification and automation infrastructure.
+
+STEP 9: Implement parent-friendly interfaces.
+
+STEP 10: Implement reporting and AI capabilities.
+
+STEP 11: Conduct security and functional testing.
+
+STEP 12: Prepare deployment documentation.
+
+STEP 13: Prepare administrator and teacher training documentation.
+
+Do not attempt an uncontrolled, one-shot rewrite.
+
+Implement in coherent modules.
+
+After each module:
+
+- Test.
+- Review.
+- Fix.
+- Document.
+- Confirm integration with existing functionality.
+
+If a required external credential or provider approval is unavailable, implement the integration interface, configuration screen and test mode. Clearly identify what requires external activation.
+
+Do not claim an integration is operational until it has actually been tested.
+
+---
+
+34. DELIVERABLES
+
+Produce the following:
+
+1. Complete working school management application.
+2. Updated database schema and migrations.
+3. Existing project audit.
+4. Feature gap analysis.
+5. System architecture documentation.
+6. Role and permission matrix.
+7. Database documentation.
+8. API documentation.
+9. Notification integration documentation.
+10. Automation workflow documentation.
+11. Security documentation.
+12. Test cases and results.
+13. Deployment instructions.
+14. Backup and recovery instructions.
+15. Administrator manual.
+16. Teacher manual.
+17. Parent usage guide in Hindi.
+18. Parent usage guide in English.
+19. School onboarding checklist.
+20. Future development roadmap.
+
+---
+
+35. DEFINITION OF DONE
+
+The project is not complete merely because pages and dashboards exist.
+
+A module is complete only when:
+
+- The interface works.
+- Backend logic works.
+- Data is stored correctly.
+- Permissions are enforced.
+- Validation is implemented.
+- Errors are handled.
+- Relevant audit records exist.
+- Reports reflect actual records.
+- Tests pass.
+- Documentation is updated.
+
+The application must be usable in real school operations.
+
+Do not populate production dashboards with invented data.
+
+Do not use fake success messages.
+
+Do not leave critical operations as nonfunctional buttons.
+
+---
+
+36. FINAL STRATEGIC PRINCIPLES
+
+Always follow these principles:
+
+1. Automate repetitive work, not human accountability.
+2. One student, one permanent identity.
+3. One authoritative source of school data.
+4. No duplicate manual recording wherever avoidable.
+5. Every financial transaction must be traceable.
+6. Every sensitive change must be auditable.
+7. Every guardian must have a viable communication channel.
+8. No parent should be excluded due to digital illiteracy.
+9. Hindi-first accessibility is essential.
+10. Keep operating costs under control.
+11. Avoid unnecessary technical complexity.
+12. Protect children's data.
+13. Prefer reliable automation over impressive but unreliable AI.
+14. Preserve existing working functionality.
+15. Build for the school's actual requirements, not assumptions about urban private schools.
+
+YOUR FIRST RESPONSE
+
+Before writing or changing code:
+
+1. Summarize the existing application architecture.
+2. List all existing features.
+3. Identify missing or incomplete functionality.
+4. Identify architectural and security risks.
+5. Present a prioritized implementation plan.
+6. Identify questions that genuinely require school administration confirmation.
+
+Do not ask questions whose answers can be discovered by inspecting the repository.
+
+After presenting the audit, begin implementation in priority order unless a critical ambiguity or destructive migration requires approval.
+
+Your ultimate objective:
+
+TRANSFORM AARAV NATIONAL PUBLIC SCHOOL INTO A WELL-MANAGED, DATA-DRIVEN, HIGHLY AUTOMATED DIGITAL SCHOOL, WHILE ENSURING THAT ITS RURAL STUDENTS, TEACHERS AND GUARDIANS CAN PARTICIPATE REGARDLESS OF THEIR ACCESS TO TECHNOLOGY OR LEVEL OF DIGITAL LITERACY.

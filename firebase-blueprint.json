@@ -1,0 +1,244 @@
+{
+  "entities": {
+    "SchoolConfig": {
+      "title": "SchoolConfig",
+      "description": "Configurable institutional metadata, academic session rules, grading scales, fee structures, and verification flags for Aarav National Public School.",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "schoolNameHi": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "foundationName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "activeSession": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2,4}$", "maxLength": 20 },
+        "attendanceCutoffTime": { "type": "string", "maxLength": 10 },
+        "unverifiedFields": { "type": "array", "description": "List of institutional keys requiring admin confirmation." },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["schoolName", "activeSession", "updatedBy", "updatedAt"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Role-based user account record linking Firebase Auth UID to school role and guardian student access list.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 128 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": {
+          "type": "string",
+          "enum": [
+            "super_admin",
+            "principal",
+            "school_admin",
+            "accountant",
+            "teacher",
+            "class_teacher",
+            "office_staff",
+            "librarian",
+            "transport_manager",
+            "guardian",
+            "student"
+          ]
+        },
+        "assignedClasses": { "type": "array" },
+        "linkedStudentIds": { "type": "array" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "hi"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Authoritative student profile with permanent Student ID, academic placement, guardian communication preferences, and lifecycle status.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 40 },
+        "admissionNo": { "type": "string", "maxLength": 40 },
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "dob": { "type": "string", "maxLength": 20 },
+        "gender": { "type": "string", "enum": ["Male", "Female", "Other", "Not Specified"] },
+        "address": { "type": "string", "maxLength": 300 },
+        "session": { "type": "string", "maxLength": 20 },
+        "className": { "type": "string", "maxLength": 30 },
+        "section": { "type": "string", "maxLength": 10 },
+        "rollNumber": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": ["enquiry", "application", "admitted", "active", "promoted", "transferred", "withdrawn", "graduated"]
+        },
+        "guardianUid": { "type": "string", "maxLength": 128 },
+        "fatherName": { "type": "string", "maxLength": 120 },
+        "motherName": { "type": "string", "maxLength": 120 },
+        "primaryPhone": { "type": "string", "maxLength": 20 },
+        "whatsappAvailable": { "type": "boolean" },
+        "preferredLanguage": { "type": "string", "enum": ["hi", "en"] },
+        "preferredChannel": { "type": "string", "enum": ["app", "whatsapp", "sms", "call", "print"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "fullName", "session", "className", "section", "status", "primaryPhone", "preferredLanguage", "preferredChannel", "createdBy", "createdAt"]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "Daily class attendance record with deterministic ID (studentId_date_session) preventing duplicates.",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 40 },
+        "guardianUid": { "type": "string", "maxLength": 128 },
+        "className": { "type": "string", "maxLength": 30 },
+        "section": { "type": "string", "maxLength": 10 },
+        "date": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["present", "absent", "leave", "late", "half_day"] },
+        "remarks": { "type": "string", "maxLength": 240 },
+        "markedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "className", "section", "date", "status", "markedBy", "createdAt"]
+    },
+    "FeeTransaction": {
+      "title": "FeeTransaction",
+      "description": "Immutable financial transaction record for fee collections, reversals, and adjustments with unique receipt number.",
+      "type": "object",
+      "properties": {
+        "receiptNumber": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 40 },
+        "studentId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 40 },
+        "guardianUid": { "type": "string", "maxLength": 128 },
+        "entryType": { "type": "string", "enum": ["payment", "reversal", "adjustment", "waiver"] },
+        "amount": { "type": "number" },
+        "paymentMode": { "type": "string", "enum": ["cash", "upi", "bank_transfer", "online", "adjustment"] },
+        "referenceNo": { "type": "string", "maxLength": 80 },
+        "feeHead": { "type": "string", "maxLength": 80 },
+        "reversedReceiptNumber": { "type": "string", "maxLength": 40 },
+        "receivedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["receiptNumber", "studentId", "entryType", "amount", "paymentMode", "feeHead", "receivedBy", "createdAt"]
+    },
+    "ExamResult": {
+      "title": "ExamResult",
+      "description": "Student examination marks and calculated result subject to Principal approval before publication.",
+      "type": "object",
+      "properties": {
+        "examId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 60 },
+        "studentId": { "type": "string", "pattern": "^[a-zA-Z0-9_\\-]+$", "maxLength": 40 },
+        "guardianUid": { "type": "string", "maxLength": 128 },
+        "className": { "type": "string", "maxLength": 30 },
+        "percentage": { "type": "number" },
+        "grade": { "type": "string", "maxLength": 10 },
+        "status": { "type": "string", "enum": ["draft", "submitted", "approved", "published"] },
+        "enteredBy": { "type": "string", "maxLength": 128 },
+        "approvedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["examId", "studentId", "className", "percentage", "grade", "status", "enteredBy", "createdAt"]
+    },
+    "Notice": {
+      "title": "Notice",
+      "description": "Bilingual school circular or announcement with target audience and scheduling.",
+      "type": "object",
+      "properties": {
+        "titleEn": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "titleHi": { "type": "string", "maxLength": 160 },
+        "bodyEn": { "type": "string", "minLength": 2, "maxLength": 2000 },
+        "bodyHi": { "type": "string", "maxLength": 2000 },
+        "audience": { "type": "string", "enum": ["all", "guardians", "teachers", "class"] },
+        "targetClass": { "type": "string", "maxLength": 30 },
+        "priority": { "type": "string", "enum": ["normal", "important", "emergency"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["titleEn", "bodyEn", "audience", "priority", "createdBy", "createdAt"]
+    },
+    "NotificationJob": {
+      "title": "NotificationJob",
+      "description": "Provider-independent communication queue item tracking WhatsApp, SMS, call follow-up, and print fallback.",
+      "type": "object",
+      "properties": {
+        "eventType": { "type": "string", "maxLength": 60 },
+        "studentId": { "type": "string", "maxLength": 40 },
+        "guardianUid": { "type": "string", "maxLength": 128 },
+        "channel": { "type": "string", "enum": ["whatsapp", "sms", "call", "print", "in_app", "email"] },
+        "language": { "type": "string", "enum": ["hi", "en"] },
+        "message": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "deliveryStatus": { "type": "string", "enum": ["queued", "sent", "delivered", "read", "failed", "retry_required", "manual_followup"] },
+        "idempotencyKey": { "type": "string", "maxLength": 120 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventType", "channel", "language", "message", "deliveryStatus", "idempotencyKey", "createdBy", "createdAt"]
+    },
+    "FoundationRecord": {
+      "title": "FoundationRecord",
+      "description": "Strictly isolated A New Hope Welfare Foundation sponsorship, donation, and assistance record.",
+      "type": "object",
+      "properties": {
+        "recordType": { "type": "string", "enum": ["donation", "scholarship", "material_aid", "welfare_event"] },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "amount": { "type": "number" },
+        "beneficiaryCount": { "type": "number" },
+        "recordedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recordType", "title", "amount", "recordedBy", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Append-only immutable audit trail of sensitive administrative, academic, and financial actions.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128 },
+        "actorRole": { "type": "string", "maxLength": 40 },
+        "action": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "module": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "entityId": { "type": "string", "maxLength": 80 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorRole", "action", "module", "entityId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/config/{configId}": {
+      "schema": { "$ref": "#/entities/SchoolConfig" },
+      "description": "School configuration documents editable only by Super Administrator or Principal."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "User role assignments and linked guardian student access."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Authoritative student master records protected by role and guardian ownership."
+    },
+    "/attendance/{recordId}": {
+      "schema": { "$ref": "#/entities/AttendanceRecord" },
+      "description": "Daily attendance records keyed deterministically by studentId_date."
+    },
+    "/fee_transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/FeeTransaction" },
+      "description": "Immutable fee payment, waiver, and reversal entries."
+    },
+    "/exam_results/{resultId}": {
+      "schema": { "$ref": "#/entities/ExamResult" },
+      "description": "Exam marks and approval-gated report card results."
+    },
+    "/notices/{noticeId}": {
+      "schema": { "$ref": "#/entities/Notice" },
+      "description": "Bilingual school notices and circulars."
+    },
+    "/notifications/{jobId}": {
+      "schema": { "$ref": "#/entities/NotificationJob" },
+      "description": "Automated and manual parent notification queue."
+    },
+    "/foundation_records/{recordId}": {
+      "schema": { "$ref": "#/entities/FoundationRecord" },
+      "description": "Isolated A New Hope Welfare Foundation financial and welfare aid ledger."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only security and compliance audit trail."
+    }
+  }
+}

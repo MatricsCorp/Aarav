@@ -1,0 +1,218 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    --school-royal: #1557C0;
+    --school-royal-hover: #10459E;
+    --school-navy: #0E2356;
+    --school-gold: #F8BD2B;
+    --school-gold-hover: #E5A918;
+    --school-sky: #F4F8FF;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .font-display {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  .font-editorial {
+    font-family: 'Fraunces', 'Noto Sans Devanagari', Georgia, serif;
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -8px, 0); }
+}
+
+@keyframes floatProp {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+  50% { transform: translate3d(0, -7px, 0) rotate(3deg); }
+}
+
+@keyframes floatAlt {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(3deg); }
+  50% { transform: translate3d(0, -8px, 0) rotate(-4deg); }
+}
+
+@keyframes leafDrift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-12deg); }
+  50% { transform: translate3d(6px, -9px, 0) rotate(14deg); }
+}
+
+@keyframes ringBell {
+  0%, 72%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  77% { transform: translate3d(0, -3px, 0) rotate(-8deg); }
+  82% { transform: translate3d(0, -4px, 0) rotate(8deg); }
+  87% { transform: translate3d(0, -3px, 0) rotate(-6deg); }
+  92% { transform: translate3d(0, -2px, 0) rotate(5deg); }
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes bubbleRise {
+  0% { transform: translate3d(0, 10px, 0); opacity: 0; }
+  30% { opacity: 0.9; }
+  100% { transform: translate3d(0, -8px, 0); opacity: 0; }
+}
+
+@keyframes waveArm {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-16deg); }
+  50% { transform: rotate(8deg); }
+  75% { transform: rotate(-13deg); }
+}
+
+@keyframes tailSway {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(10deg); }
+}
+
+@keyframes eyeBlink {
+  0%, 86%, 96%, 100% { transform: scaleY(1); }
+  91% { transform: scaleY(0.12); }
+}
+
+@keyframes twinkleStar {
+  0%, 100% { transform: scale(0.88) rotate(0deg); opacity: 0.65; }
+  50% { transform: scale(1.16) rotate(10deg); opacity: 1; }
+}
+
+@keyframes bobGentle {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -5px, 0); }
+}
+
+@keyframes ballBounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scaleX(1.12) scaleY(0.86);
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
+  }
+  12% {
+    transform: translate3d(0, -11px, 0) scaleX(0.94) scaleY(1.07);
+    animation-timing-function: cubic-bezier(0.2, 0.62, 0.35, 1);
+  }
+  48% {
+    transform: translate3d(0, -34px, 0) scaleX(1) scaleY(1);
+    animation-timing-function: cubic-bezier(0.58, 0.04, 0.78, 0.32);
+  }
+  87% {
+    transform: translate3d(0, -8px, 0) scaleX(0.95) scaleY(1.06);
+    animation-timing-function: ease-in;
+  }
+}
+
+@keyframes ballShadow {
+  0%, 100% {
+    transform: scaleX(1.12) scaleY(1);
+    opacity: 0.44;
+    animation-timing-function: cubic-bezier(0.22, 0.68, 0.36, 1);
+  }
+  48% {
+    transform: scaleX(0.52) scaleY(0.75);
+    opacity: 0.16;
+    animation-timing-function: cubic-bezier(0.58, 0.04, 0.78, 0.32);
+  }
+}
+
+@keyframes ballSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes dashFlow {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes planeFlyPath {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  88% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+.animate-float-slow { animation: floatSlow 5.8s ease-in-out infinite; }
+.animate-float-prop { animation: floatProp 5.2s ease-in-out infinite; }
+.animate-float-alt { animation: floatAlt 5.6s ease-in-out infinite; }
+.animate-leaf-drift { animation: leafDrift 6.2s ease-in-out infinite; }
+.animate-ring-bell { animation: ringBell 4.2s ease-in-out infinite; }
+.animate-orbit-slow { animation: orbitSpin 14s linear infinite; transform-origin: 55px 55px; }
+.animate-bubble-rise { animation: bubbleRise 2.6s ease-out infinite; }
+.animate-bubble-rise-delay { animation: bubbleRise 2.3s ease-out 0.9s infinite; }
+.animate-wave-arm { animation: waveArm 2.8s ease-in-out infinite; transform-origin: 40px 82px; }
+.animate-tail-sway { animation: tailSway 3.1s ease-in-out infinite; transform-origin: 92px 80px; }
+.animate-eye-blink { animation: eyeBlink 4.6s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.animate-twinkle { animation: twinkleStar 2.6s ease-in-out infinite; transform-origin: center; transform-box: fill-box; }
+.animate-twinkle-delay { animation: twinkleStar 3.1s ease-in-out 0.7s infinite; transform-origin: center; transform-box: fill-box; }
+.animate-bob-gentle { animation: bobGentle 3.2s ease-in-out infinite; }
+.animate-ball-bounce { animation: ballBounce 1.55s infinite; transform-origin: 36px 58px; }
+.animate-ball-shadow { animation: ballShadow 1.55s infinite; transform-origin: 36px 68px; }
+.animate-ball-spin { animation: ballSpin 4.8s linear infinite; transform-origin: 36px 34px; }
+.animate-dash-flow { animation: dashFlow 1.4s linear infinite; }
+.animate-plane-fly {
+  animation: planeFlyPath 5.6s cubic-bezier(0.42, 0, 0.58, 1) infinite;
+  offset-rotate: auto 13deg;
+}
+.animate-plane-fly-slow {
+  animation: planeFlyPath 6.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  offset-rotate: auto 13deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+  }
+}

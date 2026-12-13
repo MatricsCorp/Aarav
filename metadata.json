@@ -1,0 +1,8 @@
+{
+  "name": "Remix Aarav National Public School OS",
+  "description": "Bilingual Digital School Operating System for Aarav National Public School, Nagarda, Chhattisgarh — unified admissions, attendance, fees, exams, parent portal, automation, and welfare management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
